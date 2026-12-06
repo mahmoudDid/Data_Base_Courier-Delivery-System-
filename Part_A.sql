@@ -23,13 +23,13 @@ GRANT SELECT ON Customers TO USER2;
 GRANT SELECT ON Couriers TO USER2;
 GRANT SELECT, INSERT, UPDATE ON Deliveries TO USER2;
 GRANT UPDATE ON Packages TO USER2;
-GRANT SELECT ON deliveries_seq TO USER2;
+GRANT SELECT ON seq_deliveries TO USER2;
 
 -- User 2
 -- Insert deliveries
 INSERT INTO USER1.Deliveries (DeliveryID, PackageID, CustomerID, CourierID, DeliveryDate, Fee, Status)
 VALUES (
-    USER1.deliveries_seq.NEXTVAL,
+    USER1.seq_deliveries.NEXTVAL,
     1,
     1,
     1,
@@ -40,7 +40,7 @@ VALUES (
 
 INSERT INTO USER1.Deliveries (DeliveryID, PackageID, CustomerID, CourierID, DeliveryDate, Fee, Status)
 VALUES (
-    USER1.deliveries_seq.NEXTVAL,
+    USER1.seq_deliveries.NEXTVAL,
     2,
     2,
     2,
@@ -51,7 +51,7 @@ VALUES (
 
 INSERT INTO USER1.Deliveries (DeliveryID, PackageID, CustomerID, CourierID, DeliveryDate, Fee, Status)
 VALUES (
-    USER1.deliveries_seq.NEXTVAL,
+    USER1.seq_deliveries.NEXTVAL,
     1,
     3,
     3,
@@ -62,7 +62,7 @@ VALUES (
 
 INSERT INTO USER1.Deliveries (DeliveryID, PackageID, CustomerID, CourierID, DeliveryDate, Fee, Status)
 VALUES (
-    USER1.deliveries_seq.NEXTVAL,
+    USER1.seq_deliveries.NEXTVAL,
     3,
     1,
     4,
@@ -73,7 +73,7 @@ VALUES (
 
 INSERT INTO USER1.Deliveries (DeliveryID, PackageID, CustomerID, CourierID, DeliveryDate, Fee, Status)
 VALUES (
-    USER1.deliveries_seq.NEXTVAL,
+    USER1.seq_deliveries.NEXTVAL,
     4,
     4,
     5,
