@@ -11,8 +11,8 @@ BEGIN
         v_action := 'UPDATE';
     END IF;
     
-    INSERT INTO Deliveries_Log (LogId, DeliveryId, ActionType, ActionTime)
-    VALUES (seq_deliveries_log.NEXTVAL, :NEW.DeliveryId, v_action, SYSDATE);
+    INSERT INTO Deliveries_Log (LogId, DeliveryId, ActionType)
+    VALUES (seq_deliveries_log.NEXTVAL, :NEW.DeliveryId, v_action);
 END;
 /
 
