@@ -3,7 +3,7 @@
 ![Oracle Database](https://img.shields.io/badge/Oracle%20Database-12c%2B%20(PDB)-F80000?style=flat-square&logo=oracle&logoColor=white)
 ![SQL & PL/SQL](https://img.shields.io/badge/Language-SQL%20%26%20PL%2FSQL-00758F?style=flat-square)
 ![Project](https://img.shields.io/badge/Project-18%20%E2%80%94%20Courier%20Delivery%20System-2D3748?style=flat-square)
-![Progress](https://img.shields.io/badge/Status-Parts%20A%20%26%20C%20Implemented-2E7D32?style=flat-square)
+![Progress](https://img.shields.io/badge/Status-Parts%20A%2C%20C%20%26%20D%20Implemented-2E7D32?style=flat-square)
 
 ---
 
@@ -167,7 +167,7 @@ Privilege setup is verified against `DBA_USERS`, `DBA_ROLES`, `DBA_ROLE_PRIVS`, 
 
 ---
 
-## SQL and PL/SQL Functions *(Planned — Part D)*
+## SQL and PL/SQL Functions *(Implemented — Part D)*
 
 Owned by `USER1`, three stored functions compute delivery metrics while ignoring `'CANCELLED'` rows:
 
@@ -246,6 +246,7 @@ Owned by `USER1` and verified with `SELECT *`:
 Data_Base_Courier-Delivery-System-/
 ├── Part_A.sql    # Completed: DBA/Manager/User setup, privileges, initial deliveries, dictionary checks
 ├── Part_C.sql    # Completed: Manager ALTER USER demo & V$SESSION query
+├── Part_D.sql    # Completed: 3 PL/SQL functions owned by USER1 & dual test queries
 └── README.md     # Project documentation
 ```
 
@@ -256,7 +257,7 @@ Data_Base_Courier-Delivery-System-/
 | **Part A** | Users, `MANAGER_ROLE`, system/object privileges (`ADMIN` & `GRANT` options), 5 `Deliveries` rows, dictionary checks | `DBA`, `MANAGER_USER`, `USER1`, `USER2` | Completed (`Part_A.sql`) |
 | **Part B** | Tables (`Packages`, `Customers`, `Couriers`, `Deliveries`, `Deliveries_LOG`), sequences, constraints, reference data | `USER1` | Planned |
 | **Part C** | `ALTER USER` on `USER2` and `V$SESSION` lookup via `SYS_CONTEXT('USERENV','SID')` | `MANAGER_USER` | Completed (`Part_C.sql`) |
-| **Part D** | 3 PL/SQL functions (category average fee, customer total fees, top category) | `USER1` | Planned |
+| **Part D** | 3 PL/SQL functions (category average fee, customer total fees, top category) | `USER1` | Completed (`Part_D.sql`) |
 | **Part E** | `SCHEDULE_DELIVERY` procedure (`-20001` validation) and test calls | `USER1` | Planned |
 | **Part F** | Cursor `FOR LOOP` reporting block with `IF / ELSIF` status labels | `USER1` | Planned |
 | **Part G** | Additional multi-table analytical join query | `USER1` | Planned |
