@@ -1,31 +1,60 @@
 --user 1
 
 -- part f
+
 SET SERVEROUTPUT ON;
-DECLARE CURSOR c_del IS 
-SELECT * FROM Deliveries;
-v_rec Deliveries%ROWTYPE;
-v_status_desc VARCHAR2(50);
+
 BEGIN
-    FOR v_rec IN c_del LOOP
-        IF v_rec.Status = 'SCHEDULED' THEN 
-            v_status_desc := 'Pending';
-        ELSIF v_rec.Status = 'DELIVERED' THEN 
-            v_status_desc := 'Delivered successfully';
-        ELSE 
-            v_status_desc := 'Cancelled';
+    FOR rec IN (
+        SELECT
+            d.DeliveryID,
+            c.Name AS CustomerName,
+            p.Description AS PackageDescription,
+            p.Category,
+            k.Name AS CourierName,
+            d.DeliveryDate,
+            d.Fee,
+            d.Status
+        FROM Deliveries d
+        JOIN Customers c
+            ON d.CustomerID = c.CustomerID
+        JOIN Packages p
+            ON d.PackageID = p.PackageID
+        JOIN Couriers k
+            ON d.CourierID = k.CourierID
+        ORDER BY d.DeliveryID
+    )
+    LOOP
+        DBMS_OUTPUT.PUT_LINE(
+            'Delivery ID: ' || rec.DeliveryID ||
+            ' | Customer: ' || rec.CustomerName ||
+            ' | Package: ' || rec.PackageDescription ||
+            ' | Category: ' || rec.Category ||
+            ' | Courier: ' || rec.CourierName ||
+            ' | Fee: ' || rec.Fee
+        );
+
+        IF rec.Status = 'SCHEDULED' THEN
+            DBMS_OUTPUT.PUT_LINE('Status: Pending');
+
+        ELSIF rec.Status = 'DELIVERED' THEN
+            DBMS_OUTPUT.PUT_LINE('Status: Delivered successfully');
+
+        ELSIF rec.Status = 'CANCELLED' THEN
+            DBMS_OUTPUT.PUT_LINE('Status: Cancelled');
         END IF;
-        DBMS_OUTPUT.PUT_LINE( 'Delivery ID: ' || v_rec.DeliveryId || ' - Status: ' || v_status_desc);
-        END LOOP;
+
+        DBMS_OUTPUT.PUT_LINE('--------------------------');
+    END LOOP;
 END;
+/
 
 --G number of cancelled deliveries
 
-SELECT k.CourierID, k.Name AS courier_name, COUNT(d.DeliveryID) AS cancelled_deliveries
+SELECT k.CourierID, k.Name AS courier_name , COUNT(d.DeliveryID) AS cancelled_deliveries
 FROM Couriers k
 JOIN Deliveries d ON d.CourierID = k.CourierID AND d.Status = 'CANCELLED'
-GROUP BY k.CourierID, k.Name
-ORDER BY total_fees DESC;
+GROUP BY k.CourierID, k.Name;
 
 -- h
 -- Views (h): name them V_<Transaction table>_DETAILS and V_<Transaction table>_SUMMARY. Show the output of SELECT * on each.

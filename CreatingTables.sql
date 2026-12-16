@@ -43,10 +43,10 @@ CREATE UNIQUE INDEX uq_active_courier_slot ON Deliveries (
 );
 
 CREATE TABLE Deliveries_Log (
-    LogId NUMBER                        CONSTRAINT pk_del_log PRIMARY KEY,
-    DeliveryId NUMBER                   CONSTRAINT fk_del_log_delivery REFERENCES Deliveries(DeliveryId) NOT NULL,
-    ActionType VARCHAR2(20)             CONSTRAINT chk_log_action CHECK (ActionType IN ('INSERT', 'UPDATE')) NOT NULL,
-    ActionTime DATE DEFAULT SYSDATE     CONSTRAINT nn_log_action_time NOT NULL
+    LogId NUMBER                                 CONSTRAINT pk_del_log PRIMARY KEY,
+    DeliveryId NUMBER                            CONSTRAINT fk_del_log_delivery REFERENCES Deliveries(DeliveryId) NOT NULL,
+    ActionType VARCHAR2(20)                      CONSTRAINT chk_log_action CHECK (ActionType IN ('INSERT', 'UPDATE')) NOT NULL,
+    ActionTime TIMESTAMP DEFAULT SYSTIMESTAMP    CONSTRAINT nn_log_action_time NOT NULL
 );
 
 CREATE INDEX idx_del_log_del_id ON Deliveries_Log(DeliveryId);
