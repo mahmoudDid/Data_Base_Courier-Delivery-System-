@@ -33,6 +33,10 @@ CREATE TABLE Deliveries (
     Status VARCHAR2(20)     DEFAULT 'SCHEDULED' CONSTRAINT chk_del_status CHECK (Status IN ('SCHEDULED', 'DELIVERED', 'CANCELLED')) NOT NULL
 );
 
+CREATE INDEX idx_del_pkg_id     ON Deliveries(PackageId);
+CREATE INDEX idx_del_cust_id    ON Deliveries(CustomerId);
+CREATE INDEX idx_del_cour_id    ON Deliveries(CourierId);
+
 CREATE UNIQUE INDEX uq_active_courier_slot ON Deliveries (
     CASE WHEN STATUS != 'CANCELLED' THEN CourierId END,
     CASE WHEN STATUS != 'CANCELLED' THEN DeliveryDate END
@@ -44,6 +48,8 @@ CREATE TABLE Deliveries_Log (
     ActionType VARCHAR2(20)             CONSTRAINT chk_log_action CHECK (ActionType IN ('INSERT', 'UPDATE')) NOT NULL,
     ActionTime DATE DEFAULT SYSDATE     CONSTRAINT nn_log_action_time NOT NULL
 );
+
+CREATE INDEX idx_del_log_del_id ON Deliveries_Log(DeliveryId);
 
 --ADD TO PACKAGES
 INSERT INTO Packages VALUES (seq_packages.NEXTVAL, 'Laptop Box', 'Electronics', 150.00);
