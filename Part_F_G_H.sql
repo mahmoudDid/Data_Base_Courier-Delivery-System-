@@ -31,7 +31,8 @@ BEGIN
             ' | Package: ' || rec.PackageDescription ||
             ' | Category: ' || rec.Category ||
             ' | Courier: ' || rec.CourierName ||
-            ' | Fee: ' || rec.Fee
+            ' | Fee: ' || rec.Fee  ||
+            ' | Delivery Date: ' || TO_CHAR(rec.DeliveryDate, 'YYYY-MM-DD HH24:MI') 
         );
 
         IF rec.Status = 'SCHEDULED' THEN
